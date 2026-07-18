@@ -1,0 +1,89 @@
+/* ==========================================
+   Pallavi's Kitchen — Shared Styles
+   ========================================== */
+
+/* Custom Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fbf9f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #dbc1b9;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #99462a;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Spice Level Indicator Dots */
+.spice-dot {
+  height: 8px;
+  width: 8px;
+  background-color: #D97757;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Glassmorphism Card Utility */
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Hide Scrollbar helper */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Navigation Drawer Transitions */
+#nav-drawer {
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Active Link Styling */
+.nav-link-active {
+  color: #99462a !important;
+  font-weight: 700 !important;
+  border-bottom: 2px solid #99462a;
+  padding-bottom: 4px;
+}
+
+/* Bento Grid System */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}

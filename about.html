@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>About Us | Pallavi's Kitchen</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <!-- Custom Shared Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#ffb59e",
+                        "on-secondary-fixed-variant": "#474746",
+                        "surface-variant": "#e3e2e2",
+                        "on-primary-container": "#541400",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-primary-fixed": "#390b00",
+                        "on-background": "#1b1c1c",
+                        "secondary-container": "#e2dfde",
+                        "outline": "#88726c",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-primary-fixed-variant": "#7a2f15",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "primary-fixed": "#ffdbd0",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#dbdad9",
+                        "surface-bright": "#fbf9f9",
+                        "primary-fixed-dim": "#ffb59e",
+                        "on-surface": "#1b1c1c",
+                        "primary-container": "#d97757",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f5f3f3",
+                        "surface-container": "#efeded",
+                        "inverse-surface": "#303031",
+                        "surface-container-high": "#e9e8e7",
+                        "secondary": "#5f5e5e",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "tertiary": "#5d5f5f",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#e2e2e2",
+                        "primary": "#99462a",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#99462a",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "surface": "#fbf9f9",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-secondary-container": "#636262",
+                        "tertiary-container": "#919292",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e3e2e2",
+                        "on-tertiary-container": "#292b2c",
+                        "on-primary": "#ffffff",
+                        "background": "#fbf9f9",
+                        "outline-variant": "#dbc1b9",
+                        "on-surface-variant": "#55433d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "16px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "md": "24px",
+                        "base": "4px",
+                        "xs": "8px",
+                        "xl": "80px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Nunito Sans"],
+                        "display": ["Nunito Sans"],
+                        "label-md": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "label-sm": ["Work Sans"],
+                        "body-lg": ["Work Sans"],
+                        "headline-md": ["Nunito Sans"],
+                        "headline-lg-mobile": ["Nunito Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fbf9f9;
+            color: #1b1c1c;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+    <!-- TopAppBar -->
+    <header class="sticky top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-xs">
+        <div class="flex items-center gap-sm">
+            <a href="index.html" class="flex items-center gap-sm">
+                <img alt="Pallavi's Kitchen Logo" class="h-10 w-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA332yjLSD_ZllmHwrPWEV5JGZZVSWcNHd_MTLFMSx7xXJtH1eo819bxZPdFSw0dVlZC6Q4oRZ-TZ5uPtHsyjnmVj0ZLN5R4rbckCp0kHeNmH5IRmcLMjvm2zdUWH0xEqQQq86wkZKb-rvwJwjahK7v86Og0YyXzw1nuY1rmvmC-7L1REqL-DB9IcLreJ-1QVMAxrAJqBm5owmyD00O9ChcHaWTIxFZceaE-4T33qicGAQWrnuzlwlMEr2dNUBpd3Cjpl1K2A8F4g">
+                <span class="font-headline-md text-headline-md text-primary">Pallavi's Kitchen</span>
+            </a>
+        </div>
+        <nav class="hidden md:flex gap-lg">
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors animate-all" href="index.html">Home</a>
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors animate-all" href="menu.html">Our Menu</a>
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors animate-all" href="catering.html">Office Catering</a>
+            <a class="font-label-md text-label-md text-primary font-bold nav-link-active" href="about.html">About Us</a>
+        </nav>
+        <div class="flex items-center gap-xs">
+            <button class="p-2 text-primary hover:bg-primary-container/10 rounded-full transition-all outline-none" onclick="toggleDrawer()">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-[1200px] mx-auto px-margin-mobile md:px-gutter py-lg md:py-xl animate-fade-in">
+        <!-- Hero Section: Pallavi's Story -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center mb-xl">
+            <div class="lg:col-span-7 space-y-md">
+                <div class="inline-flex items-center gap-xs px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed">
+                    <span class="spice-dot"></span>
+                    <span class="font-label-sm text-label-sm uppercase tracking-wider">A Labor of Love</span>
+                </div>
+                <h1 class="font-display text-display text-on-surface leading-tight">
+                    From my heart to your <span class="text-primary">dining table.</span>
+                </h1>
+                <div class="space-y-sm text-on-surface-variant font-body-lg text-body-lg">
+                    <p>Namaste! I am Pallavi, and my kitchen is a place where tradition meets taste. Growing up in a small town in Maharashtra, my fondest memories were always centered around the rhythmic sound of the mortar and pestle and the intoxicating aroma of freshly roasted spices.</p>
+                    <p>Pallavi's Kitchen started with a simple belief: that food is more than sustenance—it's a story of heritage. I prepare every meal just as I would for my own family, using slow-cooking techniques and family recipes passed down through generations.</p>
+                    <p>There are no industrial shortcuts here. Just pure, wholesome ingredients and the warmth of a home-cooked meal delivered to your doorstep.</p>
+                </div>
+            </div>
+            <div class="lg:col-span-5 relative">
+                <div class="aspect-square rounded-[32px] overflow-hidden shadow-xl border-8 border-surface-container">
+                    <img class="w-full h-full object-cover" alt="Chef Pallavi in the Kitchen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjGVIbFgWbDI6LbSq4MBUROpR4ejhkg0NAMKPxV8j3IHWHKwwKLp_luIoVqvTwr4EB6LxHd2W6QZ0xhdpQGdZ3UJtCIVClwPoj3QlHqM8qV38gvETM3Lci0XjcGkn8gwT7XaWd3fH_nHgBjQpC_LmbXUUSXkenXvADy1v1FE7dGtP4TYgI1C4iZDnPGnneAa55BD-6mJFhiyADBixgHATVigdwIQlZ3sMzXjn4vpR18OEq-P5O7qR9qjRvl2as06Vh_IQbMgDUgwM">
+                </div>
+                <!-- Floating Card -->
+                <div class="absolute -bottom-sm -left-sm md:-left-lg bg-surface-container-lowest p-md rounded-xl shadow-lg border border-outline-variant/20 max-w-xs">
+                    <p class="font-headline-md text-primary italic">"Food tastes better when it's made with love and patience."</p>
+                    <p class="font-label-md text-on-surface-variant mt-2">— Pallavi</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Badges Section -->
+        <section class="bg-surface-container-low rounded-[40px] p-lg md:p-xl mb-xl">
+            <div class="text-center mb-lg">
+                <h2 class="font-headline-lg text-headline-lg text-on-surface">The Kitchen Promise</h2>
+                <p class="font-body-md text-on-surface-variant max-w-xl mx-auto mt-xs">We maintain the highest standards of cleanliness and quality to ensure every bite is perfect.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+                <!-- Badge 1 -->
+                <div class="bg-surface p-lg rounded-3xl flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-16 h-16 bg-primary-fixed rounded-full flex items-center justify-center mb-md">
+                        <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">cottage</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md mb-xs text-on-surface">100% Home Cooked</h3>
+                    <p class="font-body-md text-on-surface-variant">Prepared in a real kitchen, not a factory. Authentic Maharashtrian techniques.</p>
+                </div>
+                <!-- Badge 2 -->
+                <div class="bg-surface p-lg rounded-3xl flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-16 h-16 bg-primary-fixed rounded-full flex items-center justify-center mb-md">
+                        <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">eco</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md mb-xs text-on-surface">No Preservatives</h3>
+                    <p class="font-body-md text-on-surface-variant">Zero chemicals, artificial colors, or MSG. Only natural, fresh spices and oils.</p>
+                </div>
+                <!-- Badge 3 -->
+                <div class="bg-surface p-lg rounded-3xl flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-16 h-16 bg-primary-fixed rounded-full flex items-center justify-center mb-md">
+                        <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md mb-xs text-on-surface">Fresh Daily</h3>
+                    <p class="font-body-md text-on-surface-variant">Ingredients sourced every morning from local markets and cooked to order.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Illustration / Kitchen Scene Section -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-lg items-center">
+            <div class="rounded-3xl overflow-hidden aspect-video lg:aspect-square">
+                <img class="w-full h-full object-cover" alt="Spices Countertop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBcZJ_0gmwMsjPYs0NgGFz7QUcp-dpbeUL5IPr6fEwroiYgK6krR4FBv98ADFxY3TrN0tvgHempIfhvAdQKBYxKrfGr9GacdzoYpuvHdNXF6K8E2bMfWYWX3NovprikMQfvRb94OxcyVWzs9Q7xnNp4u0XdTZdH9lr28ZE7VR9wd72M_S2CDSfUv_fOxo3ZTlh6K1Y_isqaw61_FAmQjOWHfxwTpIor2exS_6CQyfJcgqpvTRxk_zlBfOcgc8M-UWTW9nOKOp-gZY">
+            </div>
+            <div class="p-md space-y-sm">
+                <h2 class="font-headline-lg text-headline-lg text-on-surface">Where Magic Happens</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">My kitchen is my sanctuary. Every morning starts with the sorting of lentils and the hand-pounding of our signature spice blends. We don't use heavy machinery; we use our hands and our hearts. It's this tactile connection to the food that ensures every dish carries the warmth of home.</p>
+                <div class="pt-sm">
+                    <a class="inline-flex items-center justify-center h-12 px-lg bg-primary text-on-primary font-label-md text-label-md rounded-full hover:scale-105 transition-transform active:scale-95 shadow-lg outline-none" href="menu.html">
+                        See Today's Menu
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Action Button (Mobile) -->
+    <div class="fixed bottom-sm right-sm z-50 flex flex-col space-y-4">
+        <a href="https://wa.me/919623190100" class="bg-secondary p-3 rounded-full flex items-center justify-center text-on-secondary shadow-lg hover:scale-110 transition-transform outline-none">
+            <span class="material-symbols-outlined">chat</span>
+        </a>
+        <a href="menu.html" class="bg-primary p-4 rounded-full flex items-center justify-center text-on-primary shadow-lg hover:scale-110 transition-transform outline-none">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_basket</span>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full py-lg px-margin-mobile mt-xl border-t border-outline-variant bg-surface-container-highest flex flex-col items-center text-center space-y-md">
+        <div class="font-headline-md text-headline-md text-on-surface">Pallavi's Kitchen</div>
+        <div class="flex flex-wrap justify-center gap-md">
+            <a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors" href="index.html">Home</a>
+            <a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors" href="https://facebook.com">Facebook</a>
+            <a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors" href="https://instagram.com">Instagram</a>
+            <a class="text-primary font-label-sm text-label-sm underline flex items-center gap-1" href="https://wa.me/919623190100"><span class="material-symbols-outlined text-[18px]">call</span> WhatsApp</a>
+            <a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors" href="https://maps.google.com">Location</a>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant opacity-70">© 2024 Pallavi's Kitchen. All rights reserved.</p>
+        <div class="pt-base flex gap-1 justify-center">
+            <span class="spice-dot"></span>
+            <span class="spice-dot"></span>
+            <span class="spice-dot"></span>
+        </div>
+    </footer>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="nav-drawer" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="toggleDrawer()"></div>
+        <div class="absolute right-0 top-0 h-full w-64 bg-surface shadow-xl p-lg flex flex-col gap-md">
+            <div class="flex justify-between items-center mb-md">
+                <span class="font-headline-md text-primary">Menu</span>
+                <button onclick="toggleDrawer()" class="material-symbols-outlined">close</button>
+            </div>
+            <nav class="flex flex-col gap-sm">
+                <a href="index.html" class="font-label-md p-2 hover:bg-primary/10 rounded outline-none" onclick="toggleDrawer()">Home</a>
+                <a href="menu.html" class="font-label-md p-2 hover:bg-primary/10 rounded outline-none" onclick="toggleDrawer()">Our Menu</a>
+                <a href="catering.html" class="font-label-md p-2 hover:bg-primary/10 rounded outline-none" onclick="toggleDrawer()">Office Catering</a>
+                <a href="about.html" class="font-label-md p-2 bg-primary/10 text-primary font-bold rounded outline-none" onclick="toggleDrawer()">About Us</a>
+            </nav>
+        </div>
+    </div>
+
+    <script>
+        // Micro-interactions for the trust cards
+        document.querySelectorAll('.bg-surface').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+                card.style.transition = 'transform 0.3s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Mobile drawer toggle
+        function toggleDrawer() {
+            const drawer = document.getElementById('nav-drawer');
+            drawer.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>

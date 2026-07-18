@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Menu | Pallavi's Kitchen</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#ffb59e", "on-secondary-fixed-variant": "#474746",
+                        "surface-variant": "#e3e2e2", "on-primary-container": "#541400",
+                        "secondary-fixed-dim": "#c8c6c5", "on-primary-fixed": "#390b00",
+                        "on-background": "#1b1c1c", "secondary-container": "#e2dfde",
+                        "outline": "#88726c", "on-tertiary-fixed": "#1a1c1c",
+                        "on-primary-fixed-variant": "#7a2f15", "on-secondary-fixed": "#1c1b1b",
+                        "primary-fixed": "#ffdbd0", "on-secondary": "#ffffff",
+                        "surface-dim": "#dbdad9", "surface-bright": "#fbf9f9",
+                        "primary-fixed-dim": "#ffb59e", "on-surface": "#1b1c1c",
+                        "primary-container": "#d97757", "error-container": "#ffdad6",
+                        "surface-container-low": "#f5f3f3", "surface-container": "#efeded",
+                        "inverse-surface": "#303031", "surface-container-high": "#e9e8e7",
+                        "secondary": "#5f5e5e", "inverse-on-surface": "#f2f0f0",
+                        "on-tertiary-fixed-variant": "#454747", "tertiary": "#5d5f5f",
+                        "on-tertiary": "#ffffff", "on-error-container": "#93000a",
+                        "tertiary-fixed": "#e2e2e2", "primary": "#99462a",
+                        "error": "#ba1a1a", "surface-tint": "#99462a",
+                        "tertiary-fixed-dim": "#c6c6c7", "surface": "#fbf9f9",
+                        "surface-container-lowest": "#ffffff", "secondary-fixed": "#e5e2e1",
+                        "on-secondary-container": "#636262", "tertiary-container": "#919292",
+                        "on-error": "#ffffff", "surface-container-highest": "#e3e2e2",
+                        "on-tertiary-container": "#292b2c", "on-primary": "#ffffff",
+                        "background": "#fbf9f9", "outline-variant": "#dbc1b9",
+                        "on-surface-variant": "#55433d"
+                    },
+                    "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                    "spacing": { "sm": "16px", "margin-desktop": "64px", "gutter": "24px", "margin-mobile": "16px", "md": "24px", "base": "4px", "xs": "8px", "xl": "80px", "lg": "48px" },
+                    "fontFamily": { "headline-lg": ["Nunito Sans"], "display": ["Nunito Sans"], "label-md": ["Work Sans"], "body-md": ["Work Sans"], "label-sm": ["Work Sans"], "body-lg": ["Work Sans"], "headline-md": ["Nunito Sans"], "headline-lg-mobile": ["Nunito Sans"] },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        body { background-color: #fbf9f9; color: #1b1c1c; }
+        .menu-section { display: none; }
+        .menu-section.active { display: block; }
+        .chip-active { background-color: #d97757 !important; color: white !important; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+
+    <!-- TopAppBar -->
+    <header class="sticky top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-xs h-16">
+        <div class="flex items-center gap-sm">
+            <a href="index.html" class="flex items-center gap-sm outline-none">
+                <img alt="Pallavi's Kitchen Logo" class="h-10 w-10 object-contain rounded-full border border-outline-variant/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA332yjLSD_ZllmHwrPWEV5JGZZVSWcNHd_MTLFMSx7xXJtH1eo819bxZPdFSw0dVlZC6Q4oRZ-TZ5uPtHsyjnmVj0ZLN5R4rbckCp0kHeNmH5IRmcLMjvm2zdUWH0xEqQQq86wkZKb-rvwJwjahK7v86Og0YyXzw1nuY1rmvmC-7L1REqL-DB9IcLreJ-1QVMAxrAJqBm5owmyD00O9ChcHaWTIxFZceaE-4T33qicGAQWrnuzlwlMEr2dNUBpd3Cjpl1K2A8F4g">
+                <span class="font-headline-md text-headline-md text-primary tracking-tight">Pallavi's Kitchen</span>
+            </a>
+        </div>
+        <div class="hidden md:flex gap-lg items-center">
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="index.html">Home</a>
+            <a class="font-label-md text-label-md text-primary font-bold nav-link-active" href="menu.html">Our Menu</a>
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="catering.html">Office Catering</a>
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="about.html">About Us</a>
+        </div>
+        <button class="material-symbols-outlined text-primary p-2 hover:bg-primary-container/10 rounded-full transition-colors outline-none" onclick="toggleDrawer()">menu</button>
+    </header>
+
+    <main class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-sm animate-fade-in">
+
+        <!-- Category Filter Chips -->
+        <section class="py-sm sticky top-16 bg-background z-40">
+            <div class="flex overflow-x-auto gap-sm hide-scrollbar py-2">
+                <button onclick="switchCategory('snacks')" data-category="snacks" class="chip whitespace-nowrap px-sm py-2 rounded-full font-label-md text-label-md chip-active transition-all active:scale-95 outline-none">Snacks &amp; Breakfast</button>
+                <button onclick="switchCategory('veg')" data-category="veg" class="chip whitespace-nowrap px-sm py-2 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95 outline-none">Veg Curries</button>
+                <button onclick="switchCategory('pulav')" data-category="pulav" class="chip whitespace-nowrap px-sm py-2 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95 outline-none">Pulav Specials</button>
+                <button onclick="switchCategory('combos')" data-category="combos" class="chip whitespace-nowrap px-sm py-2 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95 outline-none">Combos</button>
+                <button onclick="switchCategory('sweets')" data-category="sweets" class="chip whitespace-nowrap px-sm py-2 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95 outline-none">Sweets</button>
+            </div>
+        </section>
+
+        <!-- ======================= SNACKS & BREAKFAST ======================= -->
+        <section id="section-snacks" class="menu-section active mt-md">
+            <div class="flex items-baseline justify-between mb-lg">
+                <h2 class="font-headline-lg text-headline-lg text-on-surface">Snacks &amp; Breakfast</h2>
+                <span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">4 Items</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+
+                <!-- Card: Bhajani Thalipeeth -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Bhajani Thalipeeth" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV8miumi6PL01DA8x-hxhMvksUuWC4LZ7C7DOPpn0DSoLVL2n8fZwEHDcAzK7OkviqfrkxSVt03J2yeaBSyJum2_78PeIdhMGKYAZUf2NkyobhEpn4KNILGvfx3X48xsDBAXW2Cw-m3RWrTyYpuVmbb--blfVn5_rq5NtHr2GaxpXugI4Olpv1BHQtwIhneGigs_wibs3EHRp3yTkfZoLFtvipSgsn7PdBO7tbd87QTM6Mv8y53llSDGPQE662TpyR_hAsR-qfMIg">
+                        <div class="absolute top-sm right-sm bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+                            <div class="spice-dot"></div>
+                            <span class="text-[10px] font-bold text-primary tracking-tighter">MEDIUM SPICE</span>
+                        </div>
+                    </div>
+                    <div class="p-md">
+                        <div class="flex justify-between items-start mb-base">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Bhajani Thalipeeth</h3>
+                            <span class="font-headline-md text-headline-md text-primary-container">₹90</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md">Traditional Maharashtrian multi-grain pancake served with white butter and pickle.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-sm text-label-sm text-secondary">Qty: 2 Pieces</span>
+                            <a href="https://wa.me/919623190100?text=Hi%20Pallavi's%20Kitchen!%20I%20want%20to%20order%20Bhajani%20Thalipeeth%20(₹90)." target="_blank" class="bg-primary-container text-on-primary-container px-md py-2 rounded-xl font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all outline-none">Order</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Puran Poli -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Puran Poli" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4-qrAR3jTCUU5fS5BoJ6Jgm3Lor7echx6Bqah6pnsuW12KyzSlqnysvOQz2aEJLke311xFo5UjCxVn8ZJj26j8bN_DTqyBQaWnbJgCBmh60RpT3d90kKFskc8i6mEa3malJH2QfNerYCA1Nry3bxHJYnZBbpzY4elq4fc252Ov9Lvkjdg0DCDWV5rl_smmNzhADtskSgImOrAEkGuH83q7rOFNUo8wttOQ3GyJJtCagBbKqQqpJemeVrofoh3L4Yc01wgz3wPgLg">
+                    </div>
+                    <div class="p-md">
+                        <div class="flex justify-between items-start mb-base">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Puran Poli</h3>
+                            <span class="font-headline-md text-headline-md text-primary-container">₹120</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md">Classic sweet flatbread stuffed with sweet lentil filling, served with warm ghee.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-sm text-label-sm text-secondary">Qty: 2 Pieces</span>
+                            <a href="https://wa.me/919623190100?text=Hi%20Pallavi's%20Kitchen!%20I%20want%20to%20order%20Puran%20Poli%20(₹120)." target="_blank" class="bg-primary-container text-on-primary-container px-md py-2 rounded-xl font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all outline-none">Order</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Misal Pav -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Misal Pav" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhJ37ZrN7BGjGya81XNMjywfO3RgXx7wvGa1tyhZjg3uOKZ_CZJqkjxziDrsDfaC0cNhk4IToGQsfmUbmhrcKwQWW46cyhigkHrlU3mSlBSKJong1LmhH6V1AQ1lrKxsSvW8G5B4g2XaBQtQEEFi5NhUxseERQjqMDdA7plP3UkKM32jEyMO2TK2NIRWQaTQkky_ON6UgHQhNLRH7hTsSp2KwUnXwn7S4H2_Q2YJMjCJOZkmTG4qveJvhbDFxp25UFV6feKUA1kqo">
+                        <div class="absolute top-sm right-sm bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+                            <div class="spice-dot bg-red-600"></div>
+                            <div class="spice-dot bg-red-600"></div>
+                            <span class="text-[10px] font-bold text-red-600 tracking-tighter">EXTRA SPICY</span>
+                        </div>
+                    </div>
+                    <div class="p-md">
+                        <div class="flex justify-between items-start mb-base">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Misal Pav</h3>
+                            <span class="font-headline-md text-headline-md text-primary-container">₹80</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md">Spicy sprout curry with farsan crunch, served with two soft buttered pav.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-sm text-label-sm text-secondary">Full Plate</span>
+                            <a href="https://wa.me/919623190100?text=Hi%20Pallavi's%20Kitchen!%20I%20want%20to%20order%20Misal%20Pav%20(₹80)." target="_blank" class="bg-primary-container text-on-primary-container px-md py-2 rounded-xl font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all outline-none">Order</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Kanda Poha -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Kanda Poha" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ1dG_dQ3q6njph_Sfimju2RrwS2y6SuHjhF9xcX0VbkmXqFekAf3G0ROTEOC311Pdn7M2rgI8C_pATFcvKwxy1oTyRDIJAhxH1a007WCgYJI1hk_hF-kGDqiYX8Rmj8FwI0ON_HMF6QW4uzUOaldYy04L0qDLgE-ayQ-tRdgEErAtQ7lnIX2S3DQ6EHJxBZ9I5m0TebJQDR3PmMDPNaN64BTeCReFB_1WhzEy-jwAD2Faqb-JNH-KOhrPgJh43zyQqpb3rAwwxCc">
+                    </div>
+                    <div class="p-md">
+                        <div class="flex justify-between items-start mb-base">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Kanda Poha</h3>
+                            <span class="font-headline-md text-headline-md text-primary-container">₹60</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md">Light and fluffy flattened rice with onions and peanuts, garnished with coriander.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-sm text-label-sm text-secondary">Qty: 250g</span>
+                            <a href="https://wa.me/919623190100?text=Hi%20Pallavi's%20Kitchen!%20I%20want%20to%20order%20Kanda%20Poha%20(₹60)." target="_blank" class="bg-primary-container text-on-primary-container px-md py-2 rounded-xl font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all outline-none">Order</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= VEG CURRIES ======================= -->
+        <section id="section-veg" class="menu-section mt-md">
+            <div class="flex items-baseline justify-between mb-lg">
+                <h2 class="font-headline-lg text-headline-lg text-on-surface">Veg Curries</h2>
+                <span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">4 Items</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+
+                <!-- Card: Bharli Vangi -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="relative h-48 overflow-hidden bg-surface-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-[80px] opacity-30">dinner_dining</span>
+                        <div class="absolute top-sm right-sm bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+                            <div class="spice-dot"></div>
+                            <div class="spice-dot"></div>
+                            <span class="text-[10px] font-bold text-primary tracking-tighter">MEDIUM SPICE</span>
+                        </div>
+                    </div>
+                    <div class="p-md">
+                        <div class="flex justify-between items-start mb-base">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Bharli Vangi</h3>
+                            <span class="font-headline-md text-headline-md text-primary-container">₹110</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md">Stuffed baby brinjal cooked in rich peanut-sesame masala — a Maharashtrian gem.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-sm text-label-sm text-secondary">Serves: 2</span>
+                            <a href="https://wa.me/919623190100?text=Hi%20Pallavi's%20Kitchen!%20I%20want%20to%20order%20Bharli%20Vangi%20(₹110)." target="_blank" class="bg-primary-container text-on-primary-container px-md py-2 rounded-xl font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all outline-none">Order</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Pithla -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="relative h-48 overflow-hidden bg-surface-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-[80px] opacity-30">soup_kitchen</span>
+                        <div class="absolute top-sm right-sm bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+                            <div class="spice-dot"></div>
+                            <span class="text-[10px] font-bold text-primary tracking-tighter">MILD SPICE</span>
+                        </div>
+                    </div>
+                    <div class="p-md">
+                        <div class="flex justify-between items-start mb-base">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Pithla</h3>
+                            <span class="font-headline-md text-headline-md text-primary-container">₹80</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md">Traditional gram flour curry tempered with mustard and garlic — comfort in a bowl.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-sm text-label-sm text-secondary">Serves: 2</span>
+                            <a href="https://wa.me/919623190100?text=Hi%20Pallavi's%20Kitchen!%20I%20want%20to%20order%20Pithla%20(₹80)." target="_blank" class="bg-primary-container text-on-primary-container px-md py-2 rounded-xl font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all outline-none">Order</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Shev Bhaji -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="relative h-48 overflow-hidden bg-surface-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-[80px] opacity-30">ramen_dining</span>
+                        <div class="absolute top-sm right-sm bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+                            <div class="spice-dot"></div>
+                            <div class="spice-dot"></div>
+                            <span class="text-[10px] font-bold text-primary tracking-tighter">MEDIUM SPICE</span>
+                        </div>
+                    </div>
+                    <div class="p-md">
+                        <div class="flex justify-between items-start mb-base">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Shev Bhaji</h3>
+                            <span class="font-headline-md text-headline-md text-primary-container">₹90</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md">Crispy sev cooked in a spiced tomato-onion gravy — unique Nashik street flavour.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-sm text-label-sm text-secondary">Serves: 2</span>
+                            <a href="https://wa.me/919623190100?text=Hi%20Pallavi's%20Kitchen!%20I%20want%20to%20order%20Shev%20Bhaji%20(₹90)." target="_blank" class="bg-primary-container text-on-primary-container px-md py-2 rounded-xl font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all outline-none">Order</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Kanda Batata Rassa -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="relative h-48 overflow-hidden bg-surface-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-[80px] opacity-30">local_dining</span>
+                        <div class="absolute top-sm right-sm bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+                            <div class="spice-dot bg-red-600"></div>
+                            <div class="spice-dot bg-red-600"></div>
+                            <span class="text-[10px] font-bold text-red-600 tracking-tighter">SPICY</span>
+                        </div>
+                    </div>
+                    <div class="p-md">
+                        <div class="flex justify-between items-start mb-base">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Kanda Batata Rassa</h3>
+                            <span class="font-headline-md text-headline-md text-primary-container">₹85</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md">Onion and potato curry in a fiery Kolhapuri-style red rassa gravy.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-sm text-label-sm text-secondary">Serves: 2</span>
+                            <a href="https://wa.me/919623190100?text=Hi%20Pallavi's%20Kitchen!%20I%20want%20to%20order%20Kanda%20Batata%20Rassa%20(₹85)." target="_blank" class="bg-primary-container text-on-primary-container px-md py-2 rounded-xl font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all outline-none">Order</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ======================= PULAV SPECIALS ======================= -->
+        <section id="section-pulav" class="menu-section mt-md">
+            <div class="flex items-baseline justify-between mb-lg">
+                <h2 class="font-headline-lg text-headline-lg text-on-surface">Pulav Specials</h2>
+                <span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">3 Items</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+
+                <!-- Card: Masala Bhat -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="relative h-48 overflow-hidden bg-surface-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-[80px] opacity-30">rice_bowl</span>
+                    </div>
+                    <div class="p-md">
+                        <div class="flex justify-between items-start mb-base">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Masala Bhat</h3>
+                            <span class="font-headline-md text-headline-md text-primary-container">₹130</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md">Fragrant spiced rice with vegetables, a staple festive dish from Maharashtra.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-sm text-label-sm text-secondary">Serves: 1</span>
+                            <a href="https://wa.me/919623190100?text=Hi%20Pallavi's%20Kitchen!%20I%20want%20to%20order%20Masala%20Bhat%20(₹130)." target="_blank" class="bg-primary-container text-on-primary-container px-md py-2 rounded-xl font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all outline-none">Order</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Vangi Bhat -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="relative h-48 overflow-hidden bg-surface-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-[80px] opacity-30">set_meal</span>
+                    </div>
+                    <div class="p-md">
+                        <div class="flex justify-between items-start mb-base">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Vangi Bhat</h3>
+                            <span class="font-headline-md text-headline-md text-primary-container">₹120</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md">Brinjal rice cooked with freshly ground masalas — earthy and deeply satisfying.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-sm text-label-sm text-secondary">Serves: 1</span>
+                            <a href="https://wa.me/919623190100?text=Hi%20Pallavi's%20Kitchen!%20I%20want%20to%20order%20Vangi%20Bhat%20(₹120)." target="_blank" class="bg-primary-container text-on-primary-container px-md py-2 rounded-xl font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all outline-none">Order</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Varan Bhat -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="relative h-48 overflow-hidden bg-surface-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-[80px] opacity-30">restaurant</span>
+                    </div>
+                    <div class="p-md">
+                        <div class="flex justify-between items-start mb-base">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Varan Bhat</h3>
+                            <span class="font-headline-md text-headline-md text-primary-container">₹100</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md">Simple, comforting toor dal with steamed rice — the soul of Maharashtrian cooking.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-sm text-label-sm text-secondary">Serves: 1</span>
+                            <a href="https://wa.me/919623190100?text=Hi%20Pallavi's%20Kitchen!%20I%20want%20to%20order%20Varan%20Bhat%20(₹100)." target="_blank" class="bg-primary-container text-on-primary-container px-md py-2 rounded-xl font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all outline-none">Order</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ======================= COMBOS ======================= -->
+        <section id="section-combos" class="menu-section mt-md">
+            <div class="flex items-baseline justify-between mb-lg">
+                <h2 class="font-headline-lg text-headline-lg text-on-surface">Combos</h2>
+                <span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">2 Items</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+
+                <!-- Card: Daily Veg Thali -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="h-56 w-full relative">
+                        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" alt="Maharashtrian Veg Thali" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbfvhVtdcAgn91m5OY7OHx7PFE6MLu7iUr9SgffkSWkN4V3nHhgnC6IT7XCTS4by6CjmKQv00bdg8Ua0QZGqp-HYUqI4aeZpc7UBxCBTmabHZlp_j5vmrSuUsc5gFFABss35e-UU_mglBjyrY7J1UVGnKdDkqtHlYtu-nCuVndYUyXlUacKDHFrwuSd3rVAhskrKMzgtK_vBMyetPSQiKGt8yKyx_5V_kD-b3O57h_WE7PJQZWkNwoz9tU5_7SyDYvK_xev1NiafM">
+                        <div class="absolute top-sm right-sm bg-primary-container text-on-primary-container px-xs py-1 rounded-full font-label-sm text-label-sm">Best Value</div>
+                    </div>
+                    <div class="p-md">
+                        <div class="flex justify-between items-start mb-xs">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Daily Veg Thali</h3>
+                            <span class="font-headline-md text-headline-md text-primary-container">₹199</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md">Varan-Bhaat, 2 Poli, Special Bhaji, Koshimbir, and Solkadhi.</p>
+                        <a href="https://wa.me/919623190100?text=Hi%20Pallavi's%20Kitchen!%20I%20want%20to%20order%20the%20Daily%20Veg%20Thali%20(₹199)." target="_blank" class="block w-full text-center bg-primary text-on-primary font-label-md text-label-md py-2 rounded-lg hover:opacity-90 transition-all">Order on WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- Card: Festive Combo -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="h-56 w-full relative">
+                        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" alt="Festive Combo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7-PfDaciedS6NzwtLRfQ7NU7ZRfVGSqvEYPTwTCeEI0q_FHvohElF5iTDqODm0Yo4nsXJDajhb0BhXsyV4y8ESGSTkMH5sf878Rvq6-9-yuwvy3Zvhf1_Mb_82wUCpkMPTOADl6RpesZ3g5MYpKBTfoMWWDeIAqaFsBobXxM1SreQLq8ju16HLQ179hP6RUyiDa97OL_m_ri9y5PsU5-cxQsw3tTtFaZuFGdb5kc3QNbXy8l7RT506MP3q0iFZ-Kq0BoIvDuypUo">
+                        <div class="absolute top-sm right-sm bg-primary text-on-primary px-xs py-1 rounded-full font-label-sm text-label-sm">Special</div>
+                    </div>
+                    <div class="p-md">
+                        <div class="flex justify-between items-start mb-xs">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Festive Combo</h3>
+                            <span class="font-headline-md text-headline-md text-primary-container">₹349</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md">Puran Poli, Katachi Amti, Bhajji, and special Masala Bhat. A full celebration meal.</p>
+                        <a href="https://wa.me/919623190100?text=Hi%20Pallavi's%20Kitchen!%20I%20want%20to%20order%20the%20Festive%20Combo%20(₹349)." target="_blank" class="block w-full text-center bg-primary text-on-primary font-label-md text-label-md py-2 rounded-lg hover:opacity-90 transition-all">Order on WhatsApp</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ======================= SWEETS ======================= -->
+        <section id="section-sweets" class="menu-section mt-md">
+            <div class="flex items-baseline justify-between mb-lg">
+                <h2 class="font-headline-lg text-headline-lg text-on-surface">Sweets</h2>
+                <span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">3 Items</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+
+                <!-- Card: Shrikhand -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="relative h-48 overflow-hidden bg-surface-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-[80px] opacity-30">icecream</span>
+                    </div>
+                    <div class="p-md">
+                        <div class="flex justify-between items-start mb-base">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Shrikhand</h3>
+                            <span class="font-headline-md text-headline-md text-primary-container">₹70</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md">Creamy, thick sweetened curd flavored with saffron and cardamom.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-sm text-label-sm text-secondary">100g</span>
+                            <a href="https://wa.me/919623190100?text=Hi%20Pallavi's%20Kitchen!%20I%20want%20to%20order%20Shrikhand%20(₹70)." target="_blank" class="bg-primary-container text-on-primary-container px-md py-2 rounded-xl font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all outline-none">Order</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Basundi -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="relative h-48 overflow-hidden bg-surface-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-[80px] opacity-30">coffee</span>
+                    </div>
+                    <div class="p-md">
+                        <div class="flex justify-between items-start mb-base">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Basundi</h3>
+                            <span class="font-headline-md text-headline-md text-primary-container">₹80</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md">Rich, reduced milk sweetened with sugar and fragrant with elaichi and kesar.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-sm text-label-sm text-secondary">150ml</span>
+                            <a href="https://wa.me/919623190100?text=Hi%20Pallavi's%20Kitchen!%20I%20want%20to%20order%20Basundi%20(₹80)." target="_blank" class="bg-primary-container text-on-primary-container px-md py-2 rounded-xl font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all outline-none">Order</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Modak -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="relative h-48 overflow-hidden bg-surface-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-[80px] opacity-30">cake</span>
+                    </div>
+                    <div class="p-md">
+                        <div class="flex justify-between items-start mb-base">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Ukdiche Modak</h3>
+                            <span class="font-headline-md text-headline-md text-primary-container">₹100</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md">Steamed rice flour dumplings stuffed with coconut and jaggery. Lord Ganesha's favorite!</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-sm text-label-sm text-secondary">5 Pieces</span>
+                            <a href="https://wa.me/919623190100?text=Hi%20Pallavi's%20Kitchen!%20I%20want%20to%20order%20Ukdiche%20Modak%20(₹100)." target="_blank" class="bg-primary-container text-on-primary-container px-md py-2 rounded-xl font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all outline-none">Order</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-highest border-t border-outline-variant py-lg px-margin-mobile mt-xl flex flex-col items-center text-center space-y-md w-full">
+        <div class="font-headline-md text-headline-md text-on-surface">Pallavi's Kitchen</div>
+        <div class="flex flex-wrap justify-center gap-lg">
+            <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors outline-none" href="about.html">About Us</a>
+            <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors outline-none" href="https://facebook.com" target="_blank">Facebook</a>
+            <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors outline-none" href="https://instagram.com" target="_blank">Instagram</a>
+            <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors outline-none" href="https://wa.me/919623190100" target="_blank">WhatsApp</a>
+            <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors outline-none" href="https://maps.google.com" target="_blank">Location</a>
+        </div>
+        <p class="font-label-sm text-label-sm text-secondary">© 2024 Pallavi's Kitchen. All rights reserved.</p>
+    </footer>
+
+    <!-- Sticky Bottom Bar (Mobile) -->
+    <div class="fixed bottom-0 left-0 right-0 z-[100] p-sm md:hidden">
+        <div class="bg-surface/90 backdrop-blur-xl rounded-2xl shadow-2xl p-sm flex items-center justify-between gap-sm border border-outline-variant/30">
+            <div class="flex flex-col px-xs">
+                <span class="font-label-sm text-label-sm text-secondary">Ready to order?</span>
+                <span class="font-headline-md text-headline-md text-primary">Chat with us</span>
+            </div>
+            <a href="https://wa.me/919623190100?text=Hi%20Pallavi's%20Kitchen!%20I'd%20like%20to%20order." target="_blank" class="bg-[#25D366] text-white flex items-center gap-xs px-lg py-sm rounded-xl font-label-md text-label-md active:scale-95 transition-transform outline-none">
+                <span class="material-symbols-outlined text-[20px]">chat</span>
+                Order via WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- Desktop Floating Actions -->
+    <div class="hidden md:flex fixed bottom-lg right-lg flex-col gap-sm z-50">
+        <a href="https://wa.me/919623190100?text=Hi%20Pallavi's%20Kitchen!%20I'd%20like%20to%20order." target="_blank" class="bg-primary p-5 rounded-full shadow-xl text-on-primary hover:scale-110 transition-transform flex items-center justify-center" title="Order via WhatsApp">
+            <span class="material-symbols-outlined">chat</span>
+        </a>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="nav-drawer" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="toggleDrawer()"></div>
+        <nav class="absolute right-0 top-0 h-full w-64 bg-surface shadow-2xl p-lg flex flex-col gap-md">
+            <div class="flex justify-between items-center mb-md">
+                <span class="font-headline-md text-primary">Menu</span>
+                <button class="material-symbols-outlined outline-none" onclick="toggleDrawer()">close</button>
+            </div>
+            <a href="index.html" class="font-label-md text-on-surface py-2 border-b border-outline-variant/10 outline-none" onclick="toggleDrawer()">Home</a>
+            <a href="menu.html" class="font-label-md text-primary font-bold py-2 border-b border-outline-variant/10 outline-none" onclick="toggleDrawer()">Our Menu</a>
+            <a href="catering.html" class="font-label-md text-on-surface py-2 border-b border-outline-variant/10 outline-none" onclick="toggleDrawer()">Office Catering</a>
+            <a href="about.html" class="font-label-md text-on-surface py-2 border-b border-outline-variant/10 outline-none" onclick="toggleDrawer()">About Us</a>
+        </nav>
+    </div>
+
+    <script>
+        // === CATEGORY FILTER LOGIC ===
+        const categoryMap = {
+            'snacks': 'section-snacks',
+            'veg':    'section-veg',
+            'pulav':  'section-pulav',
+            'combos': 'section-combos',
+            'sweets': 'section-sweets'
+        };
+
+        function switchCategory(category) {
+            // Hide all sections
+            Object.values(categoryMap).forEach(id => {
+                document.getElementById(id).classList.remove('active');
+            });
+
+            // Show the selected section
+            document.getElementById(categoryMap[category]).classList.add('active');
+
+            // Update chip styles
+            document.querySelectorAll('.chip').forEach(chip => {
+                chip.classList.remove('chip-active');
+                chip.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+            });
+            const activeChip = document.querySelector(`.chip[data-category="${category}"]`);
+            if (activeChip) {
+                activeChip.classList.add('chip-active');
+                activeChip.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+            }
+        }
+
+        // Mobile drawer toggle
+        function toggleDrawer() {
+            document.getElementById('nav-drawer').classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
